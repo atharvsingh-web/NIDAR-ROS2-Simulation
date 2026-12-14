@@ -1,0 +1,50 @@
+cat << 'EOF' > rviz/airmouse.rviz
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Description Topic:
+        Value: /robot_description
+      Name: RobotModel
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: ArenaMap
+      Topic:
+        Value: /map
+      Value: true
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Size (m): 0.05
+      Topic:
+        Value: /scan
+      Value: true
+    - Class: rviz_default_plugins/Path
+      Color: 0; 170; 255
+      Name: DronePath
+      Topic:
+        Value: /drone_path
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: ArenaSurvivors
+      Topic:
+        Value: /arena_markers
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: DetectedSurvivors
+      Topic:
+        Value: /detected_survivors
+      Value: true
+  Global Options:
+    Fixed Frame: map
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 45
+      X: 0
+      Y: 0

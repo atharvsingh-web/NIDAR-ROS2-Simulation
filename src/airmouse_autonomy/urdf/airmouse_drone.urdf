@@ -1,0 +1,50 @@
+mkdir -p ~/airmouse_ws/src/airmouse_autonomy/urdf
+cat << 'EOF' > ~/airmouse_ws/src/airmouse_autonomy/urdf/airmouse_drone.urdf
+<?xml version="1.0"?>
+<robot name="airmouse_drone">
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.30 0.30 0.08"/>
+      </geometry>
+      <material name="dark_grey">
+        <color rgba="0.15 0.15 0.18 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <link name="front_indicator">
+    <visual>
+      <geometry>
+        <box size="0.12 0.04 0.03"/>
+      </geometry>
+      <material name="red">
+        <color rgba="0.9 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="front_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_indicator"/>
+    <origin xyz="0.15 0.0 0.03" rpy="0 0 0"/>
+  </joint>
+
+  <link name="laser_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.035" length="0.04"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.1 0.4 0.9 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <origin xyz="0.0 0.0 0.06" rpy="0 0 0"/>
+  </joint>
+</robot>
+EOF
